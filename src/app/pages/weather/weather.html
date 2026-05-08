@@ -1,0 +1,27 @@
+<div class="weather-container">
+
+  <h2>🌦 Weather Forecast</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="city"
+      placeholder="Enter City Name"
+    />
+    <button (click)="getWeather()" class="btn btn-success">
+      Get Weather
+    </button>
+  </div>
+
+  <div *ngIf="weatherData" class="weather-card">
+    <h3>{{ weatherData.location.name }}</h3>
+    <p>Temperature: {{ weatherData.current.temp_c }} °C</p>
+    <p>Condition: {{ weatherData.current.condition.text }}</p>
+
+    <img
+      [src]="weatherData.current.condition.icon"
+      alt="weather icon"
+    />
+  </div>
+
+</div>

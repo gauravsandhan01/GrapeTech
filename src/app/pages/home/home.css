@@ -1,0 +1,134 @@
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section {
+  width: 100%;
+  min-height: 70vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 150px 20px;
+
+  background: linear-gradient(135deg, #6f42c1, #8e44ad);
+
+  color: white;
+}
+
+/* Hero Content */
+.hero-content {
+  max-width: 800px;
+}
+
+/* Title */
+.hero-section h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Subtitle */
+.hero-section p {
+  font-size: 20px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* CTA Button */
+.cta-btn {
+  background: #ffc107;
+  border: none;
+
+  padding: 14px 28px;
+
+  font-size: 18px;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  color: #333;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  background: #ffca2c;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FEATURES GRID
+========================= */
+
+.features-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 25px;
+
+  padding: 60px 40px;
+}
+
+/* Card */
+.card {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* Card Title */
+.card h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Card Text */
+.card p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .hero-section h1 {
+    font-size: 38px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+
+  .features-grid {
+    padding: 40px 20px;
+  }
+
+  .card h3 {
+    font-size: 22px;
+  }
+}

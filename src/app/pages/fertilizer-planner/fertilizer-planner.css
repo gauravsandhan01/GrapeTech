@@ -1,0 +1,241 @@
+.fertilizer-page {
+  text-align: center;
+  padding: 90px 100px;
+  background: #fafafa;
+}
+
+/* ✅ Badge */
+.badge {
+  display: inline-block;
+  background: #eaf7ea;
+  color: #2e9d46;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+/* ✅ Heading */
+.main-title {
+  font-size: 60px;
+  font-weight: 800;
+  font-family: "Georgia", serif;
+  color: #173b2d;
+  margin-bottom: 15px;
+}
+
+/* ✅ Subtitle */
+.subtitle {
+  font-size: 18px;
+  color: #5c4a72;
+  margin-bottom: 70px;
+}
+
+/* ✅ Tabs Container */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  background: #f3f0f8;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 950px;
+  margin: 0 auto 80px;
+}
+
+/* ✅ Each Tab */
+.tab-box {
+  text-align: center;
+  cursor: pointer;
+  padding: 15px 25px;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.tab-box:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.tab-box p {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #5c4a72;
+}
+
+/* ✅ Active Tab */
+.tab-box.active {
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ✅ Tab Icon */
+.tab-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #ebe6f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  margin: auto;
+}
+
+.tab-icon.green {
+  background: #2e9d46;
+  color: white;
+}
+
+/* ✅ Content Card */
+.content-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
+  padding: 45px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #dfeee0;
+}
+
+/* Left Icon */
+.card-left-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 18px;
+  background: #2e9d46;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+}
+
+/* Card Title */
+.content-card h2 {
+  font-size: 34px;
+  font-weight: 800;
+  font-family: "Georgia", serif;
+  margin-bottom: 8px;
+  color: #173b2d;
+}
+
+/* Description */
+.desc {
+  font-size: 16px;
+  color: #5c4a72;
+  margin-bottom: 15px;
+}
+
+/* Duration Badge */
+.duration {
+  display: inline-block;
+  background: #f3f0f8;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #5c4a72;
+}
+
+/* ✅ Recommended Products Section */
+.products-section {
+  margin-top: 80px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Title */
+.products-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #173b2d;
+  font-family: "Georgia", serif;
+}
+
+/* ✅ Product Card */
+.product-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #dfeee0;
+  border-radius: 16px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+  background: white;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Highlight Border */
+.active-border {
+  border: 1.5px solid #c8b6ff;
+}
+
+/* Left Section */
+.product-left h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #173b2d;
+}
+
+/* Description */
+.product-left p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #5c4a72;
+}
+
+/* Tag Badge */
+.tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-left: 10px;
+  font-weight: 600;
+}
+
+.tag.fertilizer {
+  background: #eaf7ea;
+  color: #2e9d46;
+}
+
+.tag.spray {
+  background: #e0ecff;
+  color: #2563eb;
+}
+
+/* Right Section */
+.product-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #5c4a72;
+  font-size: 14px;
+}
+
+/* Arrow */
+.arrow {
+  font-size: 24px;
+  color: #6a4c93;
+}
+
+/* ✅ Warning Box */
+.warning-box {
+  margin-top: 35px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #fff4e6;
+  border: 1px solid #ffd8a8;
+  color: #d9480f;
+  font-size: 14px;
+  line-height: 1.6;
+}

@@ -1,0 +1,153 @@
+<section class="fertilizer-page">
+
+  <!-- ✅ Badge -->
+  <div class="badge">
+    🌱 Fertilizer & Spray Guide
+  </div>
+
+  <!-- ✅ Main Heading -->
+  <h1 class="main-title">Fertilizer Recommendations</h1>
+
+  <!-- ✅ Subtitle -->
+  <p class="subtitle">
+    Get stage-specific fertilizer and spray recommendations for healthy grape vines.
+  </p>
+
+  <!-- ✅ Tabs Section -->
+  <div class="tabs-container">
+
+    <div
+      class="tab-box active"
+      (click)="selectStage('planting')"
+    >
+      <div class="tab-icon green">🍃</div>
+      <p>Planting</p>
+    </div>
+
+    <div class="tab-box" (click)="selectStage('vegetative')">
+      <div class="tab-icon">✨</div>
+      <p>Vegetative</p>
+    </div>
+
+    <div class="tab-box" (click)="selectStage('flowering')">
+      <div class="tab-icon">💧</div>
+      <p>Flowering</p>
+    </div>
+
+    <div class="tab-box" (click)="selectStage('fruit')">
+      <div class="tab-icon">🐞</div>
+      <p>Fruit</p>
+    </div>
+
+    <div class="tab-box" (click)="selectStage('ripening')">
+      <div class="tab-icon">✨</div>
+      <p>Ripening</p>
+    </div>
+
+  </div>
+
+  <!-- ✅ Content Card -->
+  <div class="content-card">
+
+    <div class="card-left-icon">
+      🍃
+    </div>
+
+    <div>
+      <h2>Planting Stage</h2>
+      <p class="desc">
+        Initial establishment phase for new vines or replanting
+      </p>
+
+      <span class="duration">Duration: 0-4 weeks</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ✅ Recommended Products Section -->
+<section class="products-section">
+
+  <h2 class="products-title">Recommended Products</h2>
+
+  <!-- ✅ Product Card 1 -->
+  <div class="product-card active-border">
+    <div class="product-left">
+      <h3>
+        Well-rotted FYM
+        <span class="tag fertilizer">fertilizer</span>
+      </h3>
+
+      <p>✅ Dosage: 20-25 kg per vine</p>
+      <p>💡 Mix with soil in planting pit</p>
+    </div>
+
+    <div class="product-right">
+      <p>✅ Once before planting</p>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ✅ Product Card 2 -->
+  <div class="product-card">
+    <div class="product-left">
+      <h3>
+        Single Super Phosphate
+        <span class="tag fertilizer">fertilizer</span>
+      </h3>
+
+      <p>✅ Dosage: 500g per vine</p>
+      <p>💡 Apply in pit bottom</p>
+    </div>
+
+    <div class="product-right">
+      <p>✅ Once at planting</p>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ✅ Product Card 3 -->
+  <div class="product-card">
+    <div class="product-left">
+      <h3>
+        Trichoderma
+        <span class="tag spray">spray</span>
+      </h3>
+
+      <p>✅ Dosage: 50g per vine</p>
+      <p>💡 Mix with FYM for root health</p>
+    </div>
+
+    <div class="product-right">
+      <p>✅ Once at planting</p>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ✅ Product Card 4 -->
+  <div class="product-card">
+    <div class="product-left">
+      <h3>
+        Copper Oxychloride
+        <span class="tag spray">spray</span>
+      </h3>
+
+      <p>✅ Dosage: 3g/L water</p>
+      <p>💡 Prevents fungal infections in wounds</p>
+    </div>
+
+    <div class="product-right">
+      <p>✅ Weekly for first month</p>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ✅ Important Warning Box -->
+  <div class="warning-box">
+    ⚠️ <b>Important:</b> These are general recommendations. Actual dosages may vary
+    based on soil type, vine age, and local conditions. Always conduct soil
+    testing and consult agricultural experts.
+  </div>
+
+</section>
