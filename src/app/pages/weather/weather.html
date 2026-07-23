@@ -1,27 +1,116 @@
-<div class="weather-container">
+<div class="container weather-page">
 
-  <h2>🌦 Weather Forecast</h2>
-
-  <div class="search-box">
-    <input
-      type="text"
-      [(ngModel)]="city"
-      placeholder="Enter City Name"
-    />
-    <button (click)="getWeather()" class="btn btn-success">
-      Get Weather
-    </button>
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">🌦️ REAL-TIME WEATHER & SPRAY ADVISORY</span>
+    <h1 class="section-title">Grape Farm Weather Station</h1>
+    <p class="section-subtitle">
+      Live temperature, humidity, wind velocity, and spray suitability indicator for major grape growing regions.
+    </p>
   </div>
 
-  <div *ngIf="weatherData" class="weather-card">
-    <h3>{{ weatherData.location.name }}</h3>
-    <p>Temperature: {{ weatherData.current.temp_c }} °C</p>
-    <p>Condition: {{ weatherData.current.condition.text }}</p>
+  <!-- POPULAR GRAPE HUBS & SEARCH BAR -->
+  <div class="card-modern glass-card search-hub-bar">
+    <div class="search-input-group">
+      <input 
+        type="text" 
+        [(ngModel)]="city" 
+        (keyup.enter)="getWeather()"
+        placeholder="Enter City / Taluka Name (e.g. Nashik, Niphad, Sangli, Tasgaon)..." 
+        class="input-gw"
+      />
+      <button (click)="getWeather()" class="btn-gw btn-primary-gw">
+        🔍 Fetch Weather
+      </button>
+    </div>
 
-    <img
-      [src]="weatherData.current.condition.icon"
-      alt="weather icon"
-    />
+    <div class="hubs-pills-strip">
+      <span class="hubs-label">Quick Grape Hubs:</span>
+      <button 
+        *ngFor="let c of popularCities" 
+        [class.active]="city.toLowerCase() === c.name.toLowerCase()"
+        (click)="selectCity(c.name)"
+        class="hub-pill"
+      >
+        📍 {{ c.name }} ({{ c.marathiName }})
+      </button>
+    </div>
+  </div>
+
+  <!-- SPRAY SUITABILITY METER BANNER -->
+  <div *ngIf="weatherData" class="card-modern spray-meter-banner" [class.spray-safe]="isSpraySuitable" [class.spray-warning]="!isSpraySuitable">
+    <div class="meter-left">
+      <span class="meter-icon">{{ isSpraySuitable ? '✅' : '⚠️' }}</span>
+      <div>
+        <h2>{{ isSpraySuitable ? 'Optimal Conditions for Spraying' : 'Caution: High Wind / Rain Risk' }}</h2>
+        <p>{{ isSpraySuitable ? 'Wind speed and humidity are within ideal thresholds for pesticide & fertilizer foliar application.' : 'Avoid chemical spraying due to excessive wind drift or rainfall risk.' }}</p>
+      </div>
+    </div>
+
+    <div class="meter-right">
+      <div class="mildew-risk-chip" [class.risk-high]="mildewRiskLevel === 'high'" [class.risk-med]="mildewRiskLevel === 'medium'">
+        <span>Fungal Mildew Outbreak Risk:</span>
+        <strong>{{ mildewRiskLevel | uppercase }} RISK</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WEATHER CARD GRID -->
+  <div *ngIf="weatherData" class="weather-details-container animate-fade-in">
+    <!-- Current Temp Card -->
+    <div class="card-modern weather-hero-card">
+      <div class="hero-top">
+        <div>
+          <h2 class="city-title">📍 {{ weatherData.location.name }}, {{ weatherData.location.region }}</h2>
+          <span class="country-text">{{ weatherData.location.country }}</span>
+        </div>
+        <img [src]="weatherData.current.condition.icon" alt="weather icon" class="w-icon-big" />
+      </div>
+
+      <div class="temp-display">
+        <h1 class="temp-val">{{ weatherData.current.temp_c }}°C</h1>
+        <div class="condition-badge">{{ weatherData.current.condition.text }}</div>
+      </div>
+    </div>
+
+    <!-- Weather Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="card-modern metric-card">
+        <span class="m-icon">💧</span>
+        <div>
+          <span class="m-label">Relative Humidity</span>
+          <h3 class="m-val">{{ weatherData.current.humidity }}%</h3>
+          <span class="m-sub">{{ weatherData.current.humidity > 80 ? 'High Downy Risk' : 'Normal Range' }}</span>
+        </div>
+      </div>
+
+      <div class="card-modern metric-card">
+        <span class="m-icon">💨</span>
+        <div>
+          <span class="m-label">Wind Speed</span>
+          <h3 class="m-val">{{ weatherData.current.wind_kph }} km/h</h3>
+          <span class="m-sub">{{ weatherData.current.wind_kph <= 18 ? 'Good for spray drift' : 'High drift hazard' }}</span>
+        </div>
+      </div>
+
+      <div class="card-modern metric-card">
+        <span class="m-icon">☀️</span>
+        <div>
+          <span class="m-label">UV Index</span>
+          <h3 class="m-val">{{ weatherData.current.uv }} / 10</h3>
+          <span class="m-sub">Sunlight Exposure</span>
+        </div>
+      </div>
+
+      <div class="card-modern metric-card">
+        <span class="m-icon">🌧️</span>
+        <div>
+          <span class="m-label">Precipitation</span>
+          <h3 class="m-val">{{ weatherData.current.precip_mm || 0 }} mm</h3>
+          <span class="m-sub">Rainfall Volume</span>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>

@@ -1,241 +1,283 @@
 .fertilizer-page {
-  text-align: center;
-  padding: 90px 100px;
-  background: #fafafa;
+  padding-top: 30px;
 }
 
-/* ✅ Badge */
-.badge {
-  display: inline-block;
-  background: #eaf7ea;
-  color: #2e9d46;
-  padding: 10px 22px;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 15px;
-  margin-bottom: 25px;
-}
-
-/* ✅ Heading */
-.main-title {
-  font-size: 60px;
-  font-weight: 800;
-  font-family: "Georgia", serif;
-  color: #173b2d;
-  margin-bottom: 15px;
-}
-
-/* ✅ Subtitle */
-.subtitle {
-  font-size: 18px;
-  color: #5c4a72;
-  margin-bottom: 70px;
-}
-
-/* ✅ Tabs Container */
-.tabs-container {
+/* ACREAGE CALCULATOR BAR */
+.acreage-calculator-bar {
   display: flex;
-  justify-content: center;
-  gap: 40px;
-  background: #f3f0f8;
-  padding: 25px;
-  border-radius: 25px;
-  max-width: 950px;
-  margin: 0 auto 80px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-emerald-light);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-/* ✅ Each Tab */
-.tab-box {
+.calc-input-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.calc-label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calc-icon {
+  font-size: 2.2rem;
+}
+
+.calc-label-wrapper h3 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.calc-label-wrapper p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.input-with-suffix {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-emerald);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.acreage-input {
+  width: 90px;
+  border: none;
+  font-size: 1.3rem;
+  font-weight: 800;
   text-align: center;
+  color: var(--accent-emerald);
+  padding: 8px 12px;
+  background: transparent;
+}
+
+.acreage-input:focus {
+  box-shadow: none;
+}
+
+.suffix-tag {
+  padding: 10px 14px;
+  background: var(--bg-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.calc-summary-pill {
+  padding: 10px 18px;
+  background: var(--accent-emerald-light);
+  color: var(--accent-emerald);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+}
+
+/* STAGES TABS */
+.stages-tabs-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.tab-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light);
   cursor: pointer;
-  padding: 15px 25px;
-  border-radius: 18px;
-  transition: 0.3s;
+  transition: var(--transition-fast);
 }
 
 .tab-box:hover {
-  background: rgba(255, 255, 255, 0.7);
+  border-color: var(--accent-emerald);
+  transform: translateY(-2px);
 }
 
-.tab-box p {
-  margin-top: 10px;
-  font-weight: 600;
-  color: #5c4a72;
+.tab-box.active-tab {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-light);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
 }
 
-/* ✅ Active Tab */
-.tab-box.active {
-  background: white;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-/* ✅ Tab Icon */
 .tab-icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 16px;
-  background: #ebe6f5;
+  font-size: 1.8rem;
+}
+
+.tab-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.tab-mr {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* STAGE BANNER */
+.stage-banner {
+  margin-bottom: 32px;
+  background: var(--bg-card);
+  border-left: 6px solid var(--accent-emerald);
+}
+
+.stage-banner-header {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  margin: auto;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.tab-icon.green {
-  background: #2e9d46;
-  color: white;
+.stage-icon-hero {
+  font-size: 2.5rem;
 }
 
-/* ✅ Content Card */
-.content-card {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  max-width: 950px;
-  margin: auto;
-  padding: 45px;
-  border-radius: 22px;
-  background: white;
-  border: 1px solid #dfeee0;
+.stage-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 6px;
 }
 
-/* Left Icon */
-.card-left-icon {
-  width: 75px;
-  height: 75px;
-  border-radius: 18px;
-  background: #2e9d46;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 28px;
-}
-
-/* Card Title */
-.content-card h2 {
-  font-size: 34px;
-  font-weight: 800;
-  font-family: "Georgia", serif;
-  margin-bottom: 8px;
-  color: #173b2d;
-}
-
-/* Description */
-.desc {
-  font-size: 16px;
-  color: #5c4a72;
-  margin-bottom: 15px;
-}
-
-/* Duration Badge */
-.duration {
-  display: inline-block;
-  background: #f3f0f8;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-size: 14px;
-  color: #5c4a72;
-}
-
-/* ✅ Recommended Products Section */
-.products-section {
-  margin-top: 80px;
-  max-width: 1000px;
+.duration-badge {
   margin-left: auto;
-  margin-right: auto;
-  text-align: left;
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-dark);
 }
 
-/* Title */
-.products-title {
-  font-size: 26px;
-  font-weight: 800;
-  margin-bottom: 25px;
-  color: #173b2d;
-  font-family: "Georgia", serif;
-}
-
-/* ✅ Product Card */
-.product-card {
+/* PRODUCTS LIST */
+.products-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border: 1px solid #dfeee0;
-  border-radius: 16px;
-  padding: 25px 30px;
-  margin-bottom: 18px;
-  background: white;
-  transition: 0.3s;
+  justify-content: space-between;
+  margin-bottom: 20px;
 }
 
-.product-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+.calc-note {
+  font-size: 0.85rem;
+  color: var(--accent-emerald);
+  font-weight: 700;
 }
 
-/* Highlight Border */
-.active-border {
-  border: 1.5px solid #c8b6ff;
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Left Section */
-.product-left h3 {
-  font-size: 18px;
+.product-card {
+  background: var(--bg-card);
+  padding: 24px;
+}
+
+.product-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.product-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tag-badge {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.tag-fert { background: var(--primary-light); color: var(--primary); }
+.tag-spray { background: var(--accent-gold-light); color: var(--accent-gold); }
+.tag-bio { background: var(--accent-emerald-light); color: var(--accent-emerald); }
+
+.calculated-dosage-box {
+  text-align: right;
+  background: var(--bg-surface);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.calc-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.calc-value {
+  font-size: 1.3rem;
+  color: var(--accent-emerald);
   font-weight: 800;
-  margin-bottom: 12px;
-  color: #173b2d;
 }
 
-/* Description */
-.product-left p {
-  font-size: 14px;
-  margin: 6px 0;
-  color: #5c4a72;
+.product-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
-/* Tag Badge */
-.tag {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 12px;
-  margin-left: 10px;
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.item-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
-.tag.fertilizer {
-  background: #eaf7ea;
-  color: #2e9d46;
+.item-val {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: 600;
 }
 
-.tag.spray {
-  background: #e0ecff;
-  color: #2563eb;
-}
-
-/* Right Section */
-.product-right {
+/* WARNING BOX */
+.warning-advisory-box {
   display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #5c4a72;
-  font-size: 14px;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--accent-gold-light);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  margin-top: 32px;
+  font-size: 0.9rem;
+  color: var(--text-dark);
 }
 
-/* Arrow */
-.arrow {
-  font-size: 24px;
-  color: #6a4c93;
-}
-
-/* ✅ Warning Box */
-.warning-box {
-  margin-top: 35px;
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: #fff4e6;
-  border: 1px solid #ffd8a8;
-  color: #d9480f;
-  font-size: 14px;
-  line-height: 1.6;
+.warn-icon {
+  font-size: 1.5rem;
 }

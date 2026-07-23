@@ -1,1 +1,147 @@
-<p>login works!</p>
+<div class="container auth-page">
+
+  <div class="auth-card-wrapper card-modern glass-card">
+    
+    <!-- LEFT FEATURE PANEL -->
+    <div class="auth-banner-left">
+      <span class="section-badge light">🍇 GRAPEWISE FARMER PORTAL</span>
+      <h2>Smart Vineyard Management at Your Fingertips</h2>
+      <p>Join over 50,000 grape growers in Maharashtra receiving personalized weather, disease, and market alerts.</p>
+
+      <div class="benefits-list">
+        <div class="b-item">
+          <span class="b-icon">🌦️</span>
+          <div>
+            <h4>Live Weather & Spray Alerts</h4>
+            <p>Know exact wind speed and humidity for safe chemical sprays.</p>
+          </div>
+        </div>
+
+        <div class="b-item">
+          <span class="b-icon">📈</span>
+          <div>
+            <h4>Daily APMC Grape Rates</h4>
+            <p>Nashik, Sangli, Pune & Export mandi rates updated daily.</p>
+          </div>
+        </div>
+
+        <div class="b-item">
+          <span class="b-icon">🧪</span>
+          <div>
+            <h4>Acreage Fertilizer Calculator</h4>
+            <p>Customized N-P-K & spray schedule for your farm.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="auth-form-right">
+      
+      <!-- AUTH TABS -->
+      <div class="auth-tabs">
+        <button [class.active]="activeTab === 'login'" (click)="switchTab('login')">Sign In</button>
+        <button [class.active]="activeTab === 'otp'" (click)="switchTab('otp')">📱 Mobile OTP</button>
+        <button [class.active]="activeTab === 'register'" (click)="switchTab('register')">New Account</button>
+      </div>
+
+      <!-- SUCCESS ALERT -->
+      <div *ngIf="loginSuccess" class="alert-box alert-success animate-fade-in">
+        ✅ Login Successful! Redirecting to Farmer Dashboard...
+      </div>
+
+      <!-- FORM 1: EMAIL & PASSWORD LOGIN -->
+      <form *ngIf="activeTab === 'login' && !loginSuccess" (ngSubmit)="handleLogin()">
+        <h3 class="form-heading">Welcome Back, Grape Grower 👋</h3>
+        <p class="form-subtext">Enter your credentials to access your vineyard dashboard.</p>
+
+        <div class="form-group">
+          <label class="form-label">Email or Mobile Number</label>
+          <input type="text" [(ngModel)]="email" name="email" placeholder="e.g. farmer@grapewise.com or 9876543210" class="input-gw" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" class="input-gw" required />
+        </div>
+
+        <button type="submit" class="btn-gw btn-primary-gw w-100">
+          🔑 Login to Account
+        </button>
+      </form>
+
+      <!-- FORM 2: MOBILE OTP LOGIN -->
+      <div *ngIf="activeTab === 'otp' && !loginSuccess">
+        <h3 class="form-heading">Quick Mobile OTP Login (मोबाईल OTP)</h3>
+        <p class="form-subtext">Instant access using your 10-digit mobile number.</p>
+
+        <div *ngIf="!otpSent">
+          <div class="form-group">
+            <label class="form-label">Mobile Number (मोबाईल नंबर)</label>
+            <input type="tel" [(ngModel)]="mobile" name="mobile" placeholder="9876543210" class="input-gw" required />
+          </div>
+          <button (click)="sendOtp()" class="btn-gw btn-emerald-gw w-100">
+            📩 Send OTP Verification
+          </button>
+        </div>
+
+        <div *ngIf="otpSent" class="animate-fade-in">
+          <div class="alert-box alert-success">
+            📩 OTP sent to +91 {{ mobile }}. (Use 1234)
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enter 4-Digit OTP</label>
+            <input type="text" [(ngModel)]="otpCode" name="otpCode" placeholder="1234" class="input-gw text-center letter-spacing-lg" required />
+          </div>
+          <button (click)="handleLogin()" class="btn-gw btn-primary-gw w-100">
+            ✅ Verify & Login
+          </button>
+        </div>
+      </div>
+
+      <!-- FORM 3: NEW ACCOUNT REGISTER -->
+      <form *ngIf="activeTab === 'register' && !loginSuccess" (ngSubmit)="handleLogin()">
+        <h3 class="form-heading">Register New Vineyard Account</h3>
+        <p class="form-subtext">Create a free account for personalized advisory.</p>
+
+        <!-- Role Selector Pills -->
+        <div class="role-selector-group">
+          <span class="form-label">Select Account Type:</span>
+          <div class="role-pills">
+            <button type="button" [class.active]="userRole === 'farmer'" (click)="userRole = 'farmer'">🍇 Farmer (शेतकरी)</button>
+            <button type="button" [class.active]="userRole === 'expert'" (click)="userRole = 'expert'">🎓 Expert (तज्ज्ञ)</button>
+            <button type="button" [class.active]="userRole === 'trader'" (click)="userRole = 'trader'">💼 Trader (व्यापारी)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name (पूर्ण नाव)</label>
+          <input type="text" [(ngModel)]="fullName" name="fullName" placeholder="e.g. Ramesh Patil" class="input-gw" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" [(ngModel)]="mobile" name="mobile" placeholder="9876543210" class="input-gw" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">District (जिल्हा)</label>
+            <input type="text" [(ngModel)]="district" name="district" placeholder="Nashik" class="input-gw" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Land Size (Acres)</label>
+            <input type="number" [(ngModel)]="acres" name="acres" placeholder="5" class="input-gw" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gw btn-emerald-gw w-100">
+          ✨ Register Free Account
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

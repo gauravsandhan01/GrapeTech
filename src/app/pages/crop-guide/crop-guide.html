@@ -1,1 +1,97 @@
-<p>crop-guide works!</p>
+<div class="container crop-guide-page">
+
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">🍇 CROP CALENDAR & PRUNING SCHEDULE</span>
+    <h1 class="section-title">Grape Growth & Seasonal Management Guide</h1>
+    <p class="section-subtitle">
+      Stage-by-stage instructions for April Foundation Pruning (खरड छाटणी) & October Fruit Pruning (गोड छाटणी).
+    </p>
+
+    <!-- Season Toggle Switch -->
+    <div class="season-toggle-pill">
+      <button [class.active]="activeSeason === 'october'" (click)="setSeason('october')">
+        🍇 October Fruit Pruning (गोड / फळ छाटणी)
+      </button>
+      <button [class.active]="activeSeason === 'april'" (click)="setSeason('april')">
+        🌱 April Foundation Pruning (खरड छाटणी)
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE TIMELINE STEPPER -->
+  <div class="stepper-wrapper">
+    <div 
+      *ngFor="let stage of currentStages" 
+      class="step-card" 
+      [class.active-step]="selectedStageId === stage.id"
+      (click)="selectStage(stage.id)"
+    >
+      <div class="step-icon">{{ stage.icon }}</div>
+      <div class="step-info">
+        <span class="step-days">{{ stage.dayRange }}</span>
+        <h4 class="step-name">{{ stage.name }}</h4>
+        <span class="step-mr">{{ stage.marathiName }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTED STAGE DETAIL VIEW -->
+  <div class="card-modern stage-detail-card animate-fade-in" *ngIf="selectedStage">
+    <div class="detail-header">
+      <div class="detail-badge-group">
+        <span class="stage-icon-big">{{ selectedStage.icon }}</span>
+        <div>
+          <h2>{{ selectedStage.name }}</h2>
+          <h4 class="text-purple">{{ selectedStage.marathiName }}</h4>
+        </div>
+      </div>
+      <div class="days-badge">
+        📅 {{ selectedStage.dayRange }}
+      </div>
+    </div>
+
+    <p class="summary-text">{{ selectedStage.summary }}</p>
+
+    <div class="details-grid">
+      <!-- Irrigation -->
+      <div class="info-block irrigation-block">
+        <div class="block-header">
+          <span class="block-icon">💧</span>
+          <h3>Irrigation & Drip Schedule</h3>
+        </div>
+        <p>{{ selectedStage.irrigation }}</p>
+      </div>
+
+      <!-- Canopy Tips -->
+      <div class="info-block canopy-block">
+        <div class="block-header">
+          <span class="block-icon">✂️</span>
+          <h3>Canopy & Girdling Practices</h3>
+        </div>
+        <ul>
+          <li *ngFor="let tip of selectedStage.canopyTips">✅ {{ tip }}</li>
+        </ul>
+      </div>
+
+      <!-- Recommended Sprays -->
+      <div class="info-block spray-block">
+        <div class="block-header">
+          <span class="block-icon">🧪</span>
+          <h3>Recommended Sprays & Dips</h3>
+        </div>
+        <ul>
+          <li *ngFor="let spray of selectedStage.recommendedSprays">💊 {{ spray }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="detail-cta-bar">
+      <span>Need personalized fertilizer dosage for this stage?</span>
+      <a routerLink="/fertilizer" class="btn-gw btn-emerald-gw">
+        🧪 Open Fertilizer Calculator →
+      </a>
+    </div>
+  </div>
+
+</div>

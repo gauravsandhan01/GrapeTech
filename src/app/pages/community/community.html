@@ -1,30 +1,113 @@
-<div class="community-container">
+<div class="container community-page">
 
-  <h2>👨‍🌾 Farmer Community</h2>
-  <p>Ask questions, share knowledge, and connect with experts.</p>
-
-  <div class="question-box">
-    <h4>Post Your Question</h4>
-
-    <input
-      type="text"
-      [(ngModel)]="newQuestion"
-      placeholder="Type your farming question..."
-    />
-
-    <button (click)="addQuestion()" class="btn btn-success mt-2">
-      Post Question
-    </button>
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">💬 FARMER Q&A COMMUNITY FORUM</span>
+    <h1 class="section-title">Grape Growers Knowledge Network</h1>
+    <p class="section-subtitle">
+      Ask questions about diseases, spray schedules, market rates, and get verified advice from agricultural experts & fellow farmers.
+    </p>
   </div>
 
-  <div class="questions-list" *ngIf="questions.length > 0">
-    <h4 class="mt-4">Recent Questions</h4>
+  <div class="forum-layout">
 
-    <ul>
-      <li *ngFor="let q of questions">
-        ✅ {{ q }}
-      </li>
-    </ul>
+    <!-- LEFT COLUMN: POST QUESTION FORM -->
+    <div class="forum-sidebar">
+      <div class="card-modern glass-card post-question-card">
+        <h3>✏️ Post a Question (प्रश्न विचारा)</h3>
+        <p class="form-sub">Connect with 50,000+ registered grape growers.</p>
+
+        <form (ngSubmit)="submitQuestion()">
+          <div class="form-group">
+            <label class="form-label">Your Name (तुमचे नाव)</label>
+            <input type="text" [(ngModel)]="newAuthor" name="author" placeholder="e.g. Sachin Patil" class="input-gw" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Location / District (जिल्हा/तालुका)</label>
+            <input type="text" [(ngModel)]="newLocation" name="location" placeholder="e.g. Niphad, Nashik" class="input-gw" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Topic Category (विषय)</label>
+            <select [(ngModel)]="newCategory" name="category" class="input-gw">
+              <option value="diseases">🐛 Diseases & Pests (रोग व कीड)</option>
+              <option value="fertilizers">🧪 Fertilizer & Spray Schedule (खत नियोजन)</option>
+              <option value="market">📈 Market Rates & Selling (बाजारभाव)</option>
+              <option value="pruning">📅 Pruning & Canopy (छाटणी)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Question Title (तुमचा मुख्य प्रश्न)</label>
+            <input type="text" [(ngModel)]="newQuestion" name="question" placeholder="e.g. What is the spray dosage for powdery mildew?" class="input-gw" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Additional Details (सविस्तर माहिती)</label>
+            <textarea [(ngModel)]="newDetails" name="details" rows="3" placeholder="Describe symptoms, vine age, or recent weather..." class="input-gw"></textarea>
+          </div>
+
+          <button type="submit" class="btn-gw btn-primary-gw w-100">
+            🚀 Submit Question
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: COMMUNITY POSTS FEED -->
+    <div class="forum-feed">
+
+      <!-- Category Filter Tabs -->
+      <div class="feed-filter-bar">
+        <button [class.active]="selectedFilter === 'all'" (click)="selectedFilter = 'all'">All Posts</button>
+        <button [class.active]="selectedFilter === 'diseases'" (click)="selectedFilter = 'diseases'">🐛 Diseases</button>
+        <button [class.active]="selectedFilter === 'fertilizers'" (click)="selectedFilter = 'fertilizers'">🧪 Fertilizers</button>
+        <button [class.active]="selectedFilter === 'market'" (click)="selectedFilter = 'market'">📈 Market</button>
+      </div>
+
+      <!-- Posts List -->
+      <div class="posts-list">
+        <div *ngFor="let p of filteredPosts" class="card-modern post-card animate-fade-in">
+          
+          <div class="post-header">
+            <div class="author-info">
+              <div class="avatar-circle">👨‍🌾</div>
+              <div>
+                <h4 class="author-name">{{ p.author }}</h4>
+                <span class="location-tag">📍 {{ p.location }} • {{ p.timeAgo }}</span>
+              </div>
+            </div>
+            <span class="cat-chip">{{ p.category | uppercase }}</span>
+          </div>
+
+          <h3 class="post-question-title">{{ p.question }}</h3>
+          <p class="post-details-text" *ngIf="p.details">{{ p.details }}</p>
+
+          <div class="post-actions-bar">
+            <button class="btn-upvote" [class.upvoted]="p.hasUpvoted" (click)="toggleUpvote(p)">
+              👍 {{ p.upvotes }} Upvotes
+            </button>
+            <span class="answers-count">💬 {{ p.answers.length }} Answer(s)</span>
+          </div>
+
+          <!-- Answers Section -->
+          <div class="answers-container" *ngIf="p.answers.length > 0">
+            <div *ngFor="let ans of p.answers" class="answer-box">
+              <div class="ans-header">
+                <span *ngIf="ans.isExpert" class="expert-badge">✓ Verified Agricultural Expert (कृषी तज्ज्ञ)</span>
+                <strong class="ans-author">{{ ans.author }}</strong>
+                <span class="ans-time">{{ ans.timeAgo }}</span>
+              </div>
+              <p class="ans-text">{{ ans.text }}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
   </div>
 
 </div>

@@ -1,43 +1,202 @@
-<!-- =========================
-     HERO SECTION
-========================= -->
+<div class="home-wrapper">
 
-<section class="hero-section">
+  <!-- =====================================
+       HERO BANNER
+  ===================================== -->
+  <section class="hero-section">
+    <div class="hero-backdrop"></div>
+    <div class="container hero-content-grid">
+      
+      <div class="hero-text animate-fade-in">
+        <span class="section-badge pulse-glow">
+          🍇 Empowering 50,000+ Grape Farmers
+        </span>
 
-  <div class="hero-content">
-    <h1>Welcome to GrapeWise 🍇</h1>
+        <h1 class="hero-title">
+          Smart Digital Guidance for Rich & Healthy Grape Harvests
+        </h1>
 
-    <p>
-      Your complete guide to modern grape farming,
-      from planting to market.
-    </p>
+        <p class="hero-subtitle">
+          Get real-time weather alerts, disease diagnostics, daily APMC market rates, and stage-by-stage pruning & fertilizer recommendations.
+        </p>
 
-    <button routerLink="/calendar" class="cta-btn">
-      View Farming Calendar
-    </button>
-  </div>
+        <div class="hero-actions">
+          <a routerLink="/crop-guide" class="btn-gw btn-primary-gw hero-btn">
+            📅 Explore Crop Calendar →
+          </a>
+          <a routerLink="/fertilizer" class="btn-gw btn-emerald-gw hero-btn">
+            🧪 Fertilizer Calculator
+          </a>
+        </div>
 
-</section>
+        <!-- Quick Stats Strip -->
+        <div class="hero-stats-strip">
+          <div class="stat-item">
+            <h3 class="stat-num">50,000+</h3>
+            <p class="stat-label">Active Grape Farmers</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h3 class="stat-num">98%</h3>
+            <p class="stat-label">Disease Prevention</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h3 class="stat-num">15+ APMC</h3>
+            <p class="stat-label">Live Market Feeds</p>
+          </div>
+        </div>
+      </div>
 
-<!-- =========================
-     FEATURES SECTION
-========================= -->
+      <div class="hero-card-preview">
+        <div class="glass-card hero-widget">
+          <div class="widget-header">
+            <span class="widget-icon">⚡</span>
+            <div>
+              <h4 class="widget-title">Grape Farm Quick Advisory</h4>
+              <span class="widget-date">October Fruit Pruning Phase</span>
+            </div>
+          </div>
+          
+          <div class="widget-body">
+            <div class="alert-box alert-success">
+              <span class="alert-icon">🌦️</span>
+              <div>
+                <strong>Spray Advisory:</strong> Wind Speed & Humidity are optimal today in Nashik & Sangli regions.
+              </div>
+            </div>
 
-<section class="features-grid">
+            <div class="quick-links-pills">
+              <a routerLink="/diseases" class="pill-link">🔍 Identify Leaf Spot & Disease</a>
+              <a routerLink="/fertilizer" class="pill-link">💧 13-40-13 Spray Dose Calculator</a>
+              <a routerLink="/market" class="pill-link">📈 Export Grape Rate ₹165/kg</a>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  <div class="card" routerLink="/weather">
-    <h3>🌦️ Live Weather</h3>
-    <p>Check humidity and temperature for your farm.</p>
-  </div>
+    </div>
+  </section>
 
-  <div class="card" routerLink="/market">
-    <h3>📈 Market Rates</h3>
-    <p>Daily updates on grape prices in your region.</p>
-  </div>
+  <!-- =====================================
+       LIVE MARKET TICKER STRIP
+  ===================================== -->
+  <section class="ticker-section">
+    <div class="container">
+      <div class="ticker-bar">
+        <div class="ticker-badge">
+          <span>🔥</span> Live APMC Grape Rates:
+        </div>
+        <div class="ticker-items">
+          <div class="ticker-item" *ngFor="let rate of marketRates">
+            <span class="variety-name">{{ rate.variety }}</span>
+            <span class="market-name">({{ rate.market }})</span>
+            <span class="rate-price">{{ rate.price }}</span>
+            <span class="trend-icon" [class.up]="rate.trend === 'up'" [class.down]="rate.trend === 'down'">
+              {{ rate.trend === 'up' ? '▲' : '▼' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="card" routerLink="/diseases">
-    <h3>🐛 Disease Control</h3>
-    <p>Identify and treat common grape diseases.</p>
-  </div>
+  <!-- =====================================
+       FEATURE MODULES GRID
+  ===================================== -->
+  <section class="container features-section">
+    <div class="text-center section-header">
+      <span class="section-badge">COMPLETE FARMING SYSTEM</span>
+      <h2 class="section-title">Smart Tools for Every Vineyard Stage</h2>
+      <p class="section-subtitle">Everything you need from pre-planting soil setup to harvest and APMC selling.</p>
+    </div>
 
-</section>
+    <div class="features-grid">
+
+      <!-- Feature 1 -->
+      <div class="card-modern feature-card" routerLink="/weather">
+        <div class="feature-icon-wrapper purple">
+          🌦️
+        </div>
+        <h3>Live Weather & Spray Advisory</h3>
+        <p>Instant wind speed, humidity, and rain alerts to optimize your spray schedule.</p>
+        <span class="feature-link">View Weather Advisory →</span>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="card-modern feature-card" routerLink="/market">
+        <div class="feature-icon-wrapper emerald">
+          📈
+        </div>
+        <h3>Daily APMC Grape Rates</h3>
+        <p>Track live prices across Nashik, Sangli, Pune, and Export grades.</p>
+        <span class="feature-link">Check Grape Rates →</span>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="card-modern feature-card" routerLink="/diseases">
+        <div class="feature-icon-wrapper rose">
+          🔬
+        </div>
+        <h3>Disease Symptom Diagnostic</h3>
+        <p>Identify Powdery Mildew, Downy Mildew & Black Rot before damage spreads.</p>
+        <span class="feature-link">Identify Symptoms →</span>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="card-modern feature-card" routerLink="/fertilizer">
+        <div class="feature-icon-wrapper gold">
+          🧪
+        </div>
+        <h3>Acreage Fertilizer Calculator</h3>
+        <p>Calculate exact N-P-K & Micronutrient dosage per acre for every growth stage.</p>
+        <span class="feature-link">Calculate Fertilizer Dose →</span>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="card-modern feature-card" routerLink="/crop-guide">
+        <div class="feature-icon-wrapper cyan">
+          📅
+        </div>
+        <h3>Stage-Wise Pruning Schedule</h3>
+        <p>Detailed step-by-step guidance for April Pruning & October Fruit Pruning.</p>
+        <span class="feature-link">View Pruning Calendar →</span>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="card-modern feature-card" routerLink="/community">
+        <div class="feature-icon-wrapper purple">
+          💬
+        </div>
+        <h3>Farmer Q&A Forum</h3>
+        <p>Connect with agricultural experts & experienced grape growers in Maharashtra.</p>
+        <span class="feature-link">Ask Question →</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================
+       QUICK DIAGNOSTIC WIDGET
+  ===================================== -->
+  <section class="container diagnostic-section">
+    <div class="card-modern glass-card diagnostic-banner">
+      <div class="diag-left">
+        <span class="section-badge">INSTANT SYMPTOM FINDER</span>
+        <h2>Having Leaf or Grape Berry Issues?</h2>
+        <p>Select what you observe on your grape vines to get instant disease diagnosis & chemical treatment recommendations.</p>
+      </div>
+
+      <div class="diag-right">
+        <div class="symptoms-selector-grid">
+          <a *ngFor="let item of symptomsList" [routerLink]="item.route" class="symptom-chip">
+            <span class="symptom-dot"></span>
+            <span class="symptom-text">{{ item.text }}</span>
+            <span class="arrow">›</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

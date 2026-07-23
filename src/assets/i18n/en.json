@@ -1,0 +1,51 @@
+{
+  "BRAND": "GrapeWise",
+  "SLOGAN": "Modern Grape Farming Assistant",
+  "NAV": {
+    "HOME": "Home",
+    "ABOUT": "About Us",
+    "WEATHER": "Weather & Advisory",
+    "DISEASES": "Disease Guide",
+    "CALENDAR": "Crop Calendar",
+    "MARKET": "Market Rates",
+    "FERTILIZERS": "Fertilizer Calculator",
+    "COMMUNITY": "Farmer Community",
+    "CONTACT": "Contact",
+    "LOGIN": "Login / Register",
+    "DASHBOARD": "Farmer Dashboard"
+  },
+  "HOME": {
+    "HERO_TAG": "🍇 Empowering 50,000+ Grape Farmers",
+    "HERO_TITLE": "Smart Digital Guidance for Rich & Healthy Grape Harvests",
+    "HERO_SUBTITLE": "Get real-time weather alerts, disease diagnostics, market rate intelligence, and stage-by-stage pruning & fertilizer recommendations.",
+    "CTA_CALENDAR": "Explore Crop Calendar",
+    "CTA_CALCULATOR": "Fertilizer Calculator",
+    "STAT_FARMERS": "50,000+",
+    "STAT_FARMERS_LABEL": "Active Grape Farmers",
+    "STAT_DISEASES": "98%",
+    "STAT_DISEASES_LABEL": "Disease Prevention Rate",
+    "STAT_MARKETS": "15+ APMC",
+    "STAT_MARKETS_LABEL": "Live Market Feeds",
+    "FEATURE_WEATHER_TITLE": "🌦️ Live Weather & Spray Advisory",
+    "FEATURE_WEATHER_DESC": "Instant wind speed, humidity, and rain alerts to optimize your spray schedule.",
+    "FEATURE_MARKET_TITLE": "📈 Daily APMC Grape Rates",
+    "FEATURE_MARKET_DESC": "Track live prices across Nashik, Sangli, Pune, and Export grades.",
+    "FEATURE_DISEASE_TITLE": "🔬 Disease Symptom Diagnostic",
+    "FEATURE_DISEASE_DESC": "Identify Powdery Mildew, Downy Mildew & Black Rot before damage spreads.",
+    "FEATURE_FERTILIZER_TITLE": "🧪 Acreage Fertilizer Calculator",
+    "FEATURE_FERTILIZER_DESC": "Calculate exact N-P-K & Micronutrient dosage per acre for every growth stage."
+  },
+  "COMMON": {
+    "READ_MORE": "Learn More",
+    "SUBMIT": "Submit",
+    "SEARCH": "Search...",
+    "ACRES": "Acres",
+    "STAGE": "Growth Stage",
+    "PRICE": "Price",
+    "HIGH_RISK": "High Risk",
+    "MEDIUM_RISK": "Medium Risk",
+    "LOW_RISK": "Low Risk",
+    "SAFE_TO_SPRAY": "Safe for Spraying",
+    "AVOID_SPRAY": "Avoid Spraying (High Wind/Rain)"
+  }
+}

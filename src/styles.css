@@ -1,101 +1,363 @@
-/* =====================================
-   GLOBAL VARIABLES
-===================================== */
+/* ==========================================================================
+   GRAPEWISE MODERN DESIGN SYSTEM & DARK MODE THEME
+   ========================================================================== */
 
+/* LIGHT MODE DEFAULT TOKENS */
 :root {
-  --primary: #6f42c1;
-  --bg-light: #f8f9fa;
-  --text-dark: #333;
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: rgba(139, 92, 246, 0.12);
+  --primary-dark: #6d28d9;
+  --primary-glow: rgba(139, 92, 246, 0.3);
+
+  --accent-emerald: #10b981;
+  --accent-emerald-dark: #059669;
+  --accent-emerald-light: rgba(16, 185, 129, 0.15);
+
+  --accent-gold: #f59e0b;
+  --accent-gold-light: rgba(245, 158, 11, 0.15);
+
+  --accent-rose: #f43f5e;
+  --accent-rose-light: rgba(244, 63, 94, 0.15);
+
+  --accent-cyan: #06b6d4;
+  --accent-cyan-light: rgba(6, 182, 212, 0.15);
+
+  /* Theme Surfaces & Neutrals (Light Mode) */
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  
+  --text-dark: #0f172a;
+  --text-medium: #334155;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --border-light: #e2e8f0;
+  --border-focus: #8b5cf6;
+
+  /* Shadows & Glassmorphism */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+  --shadow-purple: 0 10px 25px rgba(139, 92, 246, 0.25);
+
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --glass-blur: blur(16px);
+
+  /* Radius & Transitions */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* =====================================
-   GLOBAL RESET
-===================================== */
+/* ==========================================================================
+   DARK MODE OVERRIDES (MIDNIGHT GRAPE PURPLE & NEON EMERALD)
+   ========================================================================== */
+body.dark-mode {
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-light: rgba(167, 139, 250, 0.18);
+  --primary-dark: #8b5cf6;
+  --primary-glow: rgba(167, 139, 250, 0.4);
 
-* {
+  --accent-emerald: #34d399;
+  --accent-emerald-dark: #10b981;
+  --accent-emerald-light: rgba(52, 211, 153, 0.18);
+
+  --accent-gold: #fbbf24;
+  --accent-gold-light: rgba(251, 191, 36, 0.18);
+
+  --accent-rose: #fb7185;
+  --accent-rose-light: rgba(251, 113, 133, 0.18);
+
+  --accent-cyan: #22d3ee;
+  --accent-cyan-light: rgba(34, 211, 238, 0.18);
+
+  /* Surfaces & Neutrals (Dark Mode) */
+  --bg-main: #0b0f19;
+  --bg-surface: #131b2e;
+  --bg-card: rgba(19, 27, 46, 0.92);
+
+  --text-dark: #f8fafc;
+  --text-medium: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-light: #64748b;
+
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-focus: #a78bfa;
+
+  /* Glassmorphism & Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+  --shadow-purple: 0 10px 30px rgba(167, 139, 250, 0.2);
+
+  --glass-bg: rgba(19, 27, 46, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
-/* =====================================
-   BODY & HTML
-===================================== */
+html {
+  scroll-behavior: smooth;
+}
 
-html,
 body {
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-  background-color: var(--bg-light);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-main);
   color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* =====================================
-   ANGULAR ROOT
-===================================== */
-
-app-root {
-  display: block;
-  width: 100%;
-  min-height: 100vh;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
 }
 
-/* =====================================
-   FULL WIDTH CONTAINER
-===================================== */
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
 
-/* 
-   ✅ Changed from max-width:1200px
-   to full responsive width
-*/
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
 
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Container */
 .container {
   width: 100%;
-  padding: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px;
 }
 
-/* =====================================
-   COMMON CARD STYLE
-===================================== */
+/* Section Header Styles */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(52, 211, 153, 0.15));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
 
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin-bottom: 32px;
+}
 
+/* Modern Card Utilities */
+.card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+}
+
+.card-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-glow);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* Button System */
+.btn-gw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary-gw {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-purple);
+}
+
+.btn-primary-gw:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.4);
+  color: #ffffff;
+}
+
+.btn-emerald-gw {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+.btn-emerald-gw:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(16, 185, 129, 0.35);
+  color: #ffffff;
+}
+
+.btn-outline-gw {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline-gw:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-secondary-gw {
+  background: var(--bg-surface);
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+}
+
+.btn-secondary-gw:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Input & Form Styling */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-bottom: 20px;
 }
 
-/* =====================================
-   IMAGE RESPONSIVE
-===================================== */
-
-img {
-  max-width: 100%;
-  display: block;
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
 }
 
-/* =====================================
-   LINKS
-===================================== */
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* =====================================
-   BUTTON RESET
-===================================== */
-
-button {
-  cursor: pointer;
-  border: none;
+.input-gw {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-dark);
   outline: none;
+  transition: var(--transition-fast);
+}
+
+.input-gw:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Status Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+}
+
+.badge-high {
+  background: var(--accent-rose-light);
+  color: var(--accent-rose);
+}
+
+.badge-medium {
+  background: var(--accent-gold-light);
+  color: var(--accent-gold);
+}
+
+.badge-success {
+  background: var(--accent-emerald-light);
+  color: var(--accent-emerald);
+}
+
+.badge-purple {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px var(--primary-glow); }
+  50% { box-shadow: 0 0 25px var(--primary-glow); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
 }

@@ -1,140 +1,223 @@
-<section class="diseases-page">
+<div class="container diseases-page">
 
-  <!-- Top Heading -->
-  <div class="top-section">
-
-    <span class="badge">
-      🦠 Disease & Pest Guide
-    </span>
-
-    <h1>Grape Diseases & Pests</h1>
-
-    <p>
-      Identify common grape diseases and pests, understand their symptoms,
-      and learn effective treatment methods.
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">🔬 DIAGNOSTICS & PEST CONTROL GUIDE</span>
+    <h1 class="section-title">Grape Disease & Pest Identifier</h1>
+    <p class="section-subtitle">
+      Identify fungal, bacterial, and pest threats. Click any card to view complete English & Marathi spray schedules and treatments.
     </p>
+  </div>
 
-    <!-- Search -->
-    <div class="search-box">
-      <input
-        type="text"
-        placeholder="Search diseases or pests..."
+  <!-- SEARCH & FILTER TOOLBAR -->
+  <div class="card-modern glass-card filter-toolbar">
+    <div class="toolbar-search">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        placeholder="Search disease (भुरी, केवडा, करपा, थ्रिप्स, Powdery)..." 
+        class="input-gw search-input"
       />
     </div>
 
+    <!-- Category Filter Pills -->
+    <div class="filter-pills-group">
+      <button [class.active]="selectedCategory === 'all'" (click)="selectedCategory = 'all'">All Types</button>
+      <button [class.active]="selectedCategory === 'fungal'" (click)="selectedCategory = 'fungal'">🍄 Fungal (बुरशीजन्य)</button>
+      <button [class.active]="selectedCategory === 'pest'" (click)="selectedCategory = 'pest'">🐛 Pests & Insects (किडी)</button>
+    </div>
+
+    <!-- Plant Part Filter -->
+    <div class="part-pills-group">
+      <span class="part-label">Filter by Part:</span>
+      <button [class.active]="selectedPart === 'all'" (click)="selectedPart = 'all'">All Parts</button>
+      <button [class.active]="selectedPart === 'leaves'" (click)="selectedPart = 'leaves'">🍃 Leaves (पाने)</button>
+      <button [class.active]="selectedPart === 'berries'" (click)="selectedPart = 'berries'">🍇 Berries (घड)</button>
+      <button [class.active]="selectedPart === 'canes'" (click)="selectedPart = 'canes'">🪵 Canes (काडी)</button>
+    </div>
   </div>
 
-  <!-- Disease Cards -->
-  <div class="disease-grid">
-
-    <!-- Card 1 -->
-    <div class="disease-card">
-
-      <div class="image-box">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/UncinulaNecatorOnGrapes.jpg/1280px-UncinulaNecatorOnGrapes.jpg"
-          alt="Powdery Mildew"
-        />
-
-        <span class="risk high">High Risk</span>
-      </div>
-
-      <div class="card-content">
-
-        <h2>Powdery Mildew</h2>
-
-        <p class="scientific">
-          Erysiphe necator
-        </p>
-
-        <p class="desc">
-          White powdery fungal disease affecting grape leaves and fruits.
-        </p>
-
-        <a
-          href="https://en.wikipedia.org/wiki/Erysiphe_necator"
-          target="_blank"
-          class="read-more"
-        >
-          View Full Information →
-        </a>
-
-      </div>
-
-    </div>
-
-    <!-- Card 2 -->
-    <div class="disease-card">
-
-      <div class="image-box">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Mildew-back.JPG/1280px-Mildew-back.JPG"
-          alt="Downy Mildew"
-        />
-
-        <span class="risk high">High Risk</span>
-      </div>
-
-      <div class="card-content">
-
-        <h2>Downy Mildew</h2>
-
-        <p class="scientific">
-          Plasmopara viticola
-        </p>
-
-        <p class="desc">
-          Causes yellow oily spots on grape leaves and damages vines.
-        </p>
-
-        <a
-          href="https://en.wikipedia.org/wiki/Plasmopara_viticola"
-          target="_blank"
-          class="read-more"
-        >
-          View Full Information →
-        </a>
-
-      </div>
-
-    </div>
-
-    <!-- Card 3 -->
-    <div class="disease-card">
-
-      <div class="image-box">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/2/28/Guignardia_bidwellii_04.jpg"
-          alt="Black Rot"
-        />
-
-        <span class="risk medium">Medium Risk</span>
-      </div>
-
-      <div class="card-content">
-
-        <h2>Black Rot</h2>
-
-        <p class="scientific">
-          Guignardia bidwellii
-        </p>
-
-        <p class="desc">
-          A fungal disease causing black lesions on leaves and fruits.
-        </p>
-
-        <a
-          href="https://en.wikipedia.org/wiki/Guignardia_bidwellii"
-          target="_blank"
-          class="read-more"
-        >
-          View Full Information →
-        </a>
-
-      </div>
-
-    </div>
-
+  <!-- RESULTS COUNT BAR -->
+  <div class="results-bar">
+    <span>Showing <strong>{{ filteredDiseases.length }}</strong> Disease Guides</span>
+    <button *ngIf="searchTerm || selectedCategory !== 'all' || selectedPart !== 'all'" (click)="resetFilters()" class="btn-reset">
+      🔄 Clear Filters
+    </button>
   </div>
 
-</section>
+  <!-- COMPACT DISEASE CARDS GRID -->
+  <div class="compact-disease-grid">
+    <div *ngFor="let d of filteredDiseases" class="card-modern compact-disease-card" (click)="openDetail(d)">
+      
+      <div class="card-thumb-wrapper">
+        <img [src]="d.imageUrl" [alt]="d.name" class="thumb-img" />
+        <span 
+          class="risk-badge-compact" 
+          [class.badge-high]="d.riskLevel === 'high'"
+          [class.badge-medium]="d.riskLevel === 'medium'"
+        >
+          {{ d.riskLevel === 'high' ? '⚠️ High Risk' : '⚡ Med Risk' }}
+        </span>
+      </div>
+
+      <div class="card-compact-body">
+        <h3 class="card-title">{{ d.name }}</h3>
+        <h4 class="card-title-mr">{{ d.marathiName }}</h4>
+        <p class="card-short-desc">{{ d.shortDescEn }}</p>
+        <p class="card-short-desc-mr">{{ d.shortDescMr }}</p>
+
+        <button class="btn-gw btn-outline-gw btn-view-detail w-100">
+          <span>🔍</span> View Full Details & Spray Protocol →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BILINGUAL DETAIL MODAL POPUP (ENGLISH + MARATHI)
+  ========================================================= -->
+  <div *ngIf="selectedDisease" class="modal-backdrop animate-fade-in" (click)="closeDetail()">
+    <div class="modal-card-wrapper glass-card" (click)="$event.stopPropagation()">
+      
+      <!-- MODAL HEADER -->
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span 
+            class="risk-badge-lg" 
+            [class.badge-high]="selectedDisease.riskLevel === 'high'"
+            [class.badge-medium]="selectedDisease.riskLevel === 'medium'"
+          >
+            {{ selectedDisease.riskLevel === 'high' ? '⚠️ High Risk Threat (धोकादायक रोग)' : '⚡ Medium Risk Threat' }}
+          </span>
+          <h2>{{ selectedDisease.name }}</h2>
+          <h3 class="text-purple">{{ selectedDisease.marathiName }}</h3>
+          <span class="sci-text"><i>{{ selectedDisease.scientificName }}</i></span>
+        </div>
+
+        <button class="modal-close-btn" (click)="closeDetail()">✕</button>
+      </div>
+
+      <!-- MODAL BODY CONTAINER -->
+      <div class="modal-body">
+        
+        <!-- HERO PHOTO & SHORT DESC -->
+        <div class="modal-hero-strip">
+          <img [src]="selectedDisease.imageUrl" [alt]="selectedDisease.name" class="modal-img" />
+          <div class="hero-desc-box">
+            <div class="lang-block">
+              <strong>🇬🇧 English Summary:</strong>
+              <p>{{ selectedDisease.shortDescEn }}</p>
+            </div>
+            <div class="lang-block mt-2">
+              <strong>🇮🇳 मराठी माहिती:</strong>
+              <p>{{ selectedDisease.shortDescMr }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILINGUAL SECTION 1: KEY OBSERVED SYMPTOMS -->
+        <div class="bilingual-section">
+          <div class="sec-title-bar">
+            <span class="sec-icon">🔍</span>
+            <h3>Key Observed Symptoms (लक्षणे)</h3>
+          </div>
+
+          <div class="bilingual-grid">
+            <div class="lang-column en-col">
+              <h4 class="col-lang-tag">🇬🇧 English Symptoms</h4>
+              <ul>
+                <li *ngFor="let sym of selectedDisease.symptomsEn">• {{ sym }}</li>
+              </ul>
+            </div>
+
+            <div class="lang-column mr-col">
+              <h4 class="col-lang-tag">🇮🇳 मराठीतील लक्षणे</h4>
+              <ul>
+                <li *ngFor="let sym of selectedDisease.symptomsMr">• {{ sym }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILINGUAL SECTION 2: CHEMICAL SPRAY TREATMENT PER 200L BARREL -->
+        <div class="bilingual-section chem-treatment-bg">
+          <div class="sec-title-bar">
+            <span class="sec-icon">🧪</span>
+            <h3>Chemical Spray Protocol per 200L Barrel (रसायनिक फवारणी नियोजन)</h3>
+          </div>
+
+          <div class="bilingual-grid">
+            <div class="lang-column en-col">
+              <h4 class="col-lang-tag">🇬🇧 English Dosage & Chemicals</h4>
+              <p class="dosage-p">{{ selectedDisease.chemicalTreatmentEn }}</p>
+            </div>
+
+            <div class="lang-column mr-col">
+              <h4 class="col-lang-tag">🇮🇳 मराठी फवारणी व औषधांचे प्रमाण</h4>
+              <p class="dosage-p">{{ selectedDisease.chemicalTreatmentMr }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILINGUAL SECTION 3: BIOLOGICAL & ORGANIC CONTROLS -->
+        <div class="bilingual-section bio-treatment-bg">
+          <div class="sec-title-bar">
+            <span class="sec-icon">🌱</span>
+            <h3>Biological & Organic Controls (जैविक उपचार)</h3>
+          </div>
+
+          <div class="bilingual-grid">
+            <div class="lang-column en-col">
+              <h4 class="col-lang-tag">🇬🇧 Bio Controls</h4>
+              <p class="dosage-p">{{ selectedDisease.organicTreatmentEn }}</p>
+            </div>
+
+            <div class="lang-column mr-col">
+              <h4 class="col-lang-tag">🇮🇳 सेंद्रिय व जैविक उपाय</h4>
+              <p class="dosage-p">{{ selectedDisease.organicTreatmentMr }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILINGUAL SECTION 4: PREVENTIVE TIPS -->
+        <div class="bilingual-section">
+          <div class="sec-title-bar">
+            <span class="sec-icon">🛡️</span>
+            <h3>Preventive Measures & Canopy Tips (प्रतिबंधात्मक उपाय)</h3>
+          </div>
+
+          <div class="bilingual-grid">
+            <div class="lang-column en-col">
+              <h4 class="col-lang-tag">🇬🇧 Cultural Practices</h4>
+              <ul>
+                <li *ngFor="let tip of selectedDisease.preventionTipsEn">✅ {{ tip }}</li>
+              </ul>
+            </div>
+
+            <div class="lang-column mr-col">
+              <h4 class="col-lang-tag">🇮🇳 बागेतील काळजी व उपाय</h4>
+              <ul>
+                <li *ngFor="let tip of selectedDisease.preventionTipsMr">✅ {{ tip }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="modal-footer">
+        <a [href]="selectedDisease.wikiUrl" target="_blank" rel="noopener" class="btn-gw btn-secondary-gw">
+          📖 View Scientific Wiki Reference →
+        </a>
+        <button (click)="closeDetail()" class="btn-gw btn-primary-gw">
+          Close Window (बंद करा)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

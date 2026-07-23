@@ -10,27 +10,21 @@ import { FertilizerPlanner } from './pages/fertilizer-planner/fertilizer-planner
 import { MarketPrices } from './pages/market-prices/market-prices';
 import { Contact } from './pages/contact/contact';
 import { Login } from './pages/login/login';
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'home', component: Home },
   { path: 'dashboard', component: Dashboard },
   { path: 'crop-guide', component: CropGuide },
+  { path: 'calendar', component: CropGuide },
   { path: 'weather', component: Weather },
   { path: 'diseases', component: Diseases },
+  { path: 'disease', redirectTo: 'diseases' },
   { path: 'fertilizer', component: FertilizerPlanner },
   { path: 'market', component: MarketPrices },
   { path: 'community', component: Community },
   { path: 'about', component: About },
   { path: 'contact', component: Contact },
   { path: 'login', component: Login },
-
   { path: '**', redirectTo: '' }
 ];
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }

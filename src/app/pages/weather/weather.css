@@ -1,27 +1,211 @@
-.weather-container {
-  text-align: center;
+.weather-page {
+  padding-top: 30px;
 }
 
-.search-box {
-  margin: 20px auto;
+.search-hub-bar {
+  padding: 24px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-input {
-  padding: 10px;
-  width: 220px;
-  border-radius: 6px;
-  border: 1px solid gray;
+.search-input-group {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
 }
 
-button {
-  margin-left: 10px;
+.hubs-pills-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.weather-card {
-  margin-top: 25px;
-  padding: 20px;
-  border-radius: 12px;
+.hubs-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hub-pill {
+  padding: 6px 14px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-dark);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.hub-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* SPRAY METER BANNER */
+.spray-meter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.spray-safe {
+  background: var(--accent-emerald-light);
+  border: 1.5px solid var(--accent-emerald);
+  color: var(--text-dark);
+}
+
+.spray-warning {
+  background: var(--accent-gold-light);
+  border: 1.5px solid var(--accent-gold);
+  color: var(--text-dark);
+}
+
+.meter-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.meter-icon {
+  font-size: 2.5rem;
+}
+
+.meter-left h2 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.meter-left p {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+}
+
+.mildew-risk-chip {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-dark);
+}
+
+.risk-high { color: var(--accent-rose); border: 1px solid var(--accent-rose); }
+.risk-med { color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+
+/* WEATHER DETAILS CONTAINER */
+.weather-details-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.weather-hero-card {
+  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+  color: #ffffff;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.city-title {
+  font-size: 1.8rem;
+  color: #ffffff;
+}
+
+.country-text {
+  font-size: 0.9rem;
+  color: #c4b5fd;
+}
+
+.w-icon-big {
+  width: 72px;
+  height: 72px;
+}
+
+.temp-display {
+  margin-top: 32px;
+}
+
+.temp-val {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.condition-badge {
   display: inline-block;
-  background: #f0fff0;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* METRICS GRID */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+}
+
+.m-icon {
+  font-size: 2.2rem;
+}
+
+.m-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+}
+
+.m-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.m-sub {
+  font-size: 0.75rem;
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .weather-details-container {
+    grid-template-columns: 1fr;
+  }
 }

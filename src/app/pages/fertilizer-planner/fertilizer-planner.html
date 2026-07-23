@@ -1,153 +1,127 @@
-<section class="fertilizer-page">
+<div class="container fertilizer-page">
 
-  <!-- ✅ Badge -->
-  <div class="badge">
-    🌱 Fertilizer & Spray Guide
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">🧪 FERTILIZER & SPRAY CALCULATOR</span>
+    <h1 class="section-title">Stage-Wise Grape Fertilizer Planner</h1>
+    <p class="section-subtitle">
+      Calculate exact N-P-K, Micronutrient, and Foliar Spray requirements customized for your vineyard acreage.
+    </p>
   </div>
 
-  <!-- ✅ Main Heading -->
-  <h1 class="main-title">Fertilizer Recommendations</h1>
+  <!-- ACREAGE INPUT CONTROL BAR -->
+  <div class="card-modern glass-card acreage-calculator-bar">
+    <div class="calc-input-group">
+      <div class="calc-label-wrapper">
+        <span class="calc-icon">🍇</span>
+        <div>
+          <h3>Enter Vineyard Land Size</h3>
+          <p>Dosages will automatically re-calculate in real time.</p>
+        </div>
+      </div>
 
-  <!-- ✅ Subtitle -->
-  <p class="subtitle">
-    Get stage-specific fertilizer and spray recommendations for healthy grape vines.
-  </p>
+      <div class="input-with-suffix">
+        <input 
+          type="number" 
+          min="0.5" 
+          max="100" 
+          step="0.5" 
+          [(ngModel)]="acres" 
+          class="input-gw acreage-input"
+        />
+        <span class="suffix-tag">Acres (एकर)</span>
+      </div>
+    </div>
 
-  <!-- ✅ Tabs Section -->
-  <div class="tabs-container">
+    <div class="calc-summary-pill">
+      Showing Custom Schedule for: <strong>{{ acres || 1 }} Acre(s) Grape Orchard</strong>
+    </div>
+  </div>
 
-    <div
-      class="tab-box active"
-      (click)="selectStage('planting')"
+  <!-- STAGES NAVIGATION TABS -->
+  <div class="stages-tabs-container">
+    <div 
+      *ngFor="let stage of stages"
+      class="tab-box"
+      [class.active-tab]="selectedStageId === stage.id"
+      (click)="selectStage(stage.id)"
     >
-      <div class="tab-icon green">🍃</div>
-      <p>Planting</p>
-    </div>
-
-    <div class="tab-box" (click)="selectStage('vegetative')">
-      <div class="tab-icon">✨</div>
-      <p>Vegetative</p>
-    </div>
-
-    <div class="tab-box" (click)="selectStage('flowering')">
-      <div class="tab-icon">💧</div>
-      <p>Flowering</p>
-    </div>
-
-    <div class="tab-box" (click)="selectStage('fruit')">
-      <div class="tab-icon">🐞</div>
-      <p>Fruit</p>
-    </div>
-
-    <div class="tab-box" (click)="selectStage('ripening')">
-      <div class="tab-icon">✨</div>
-      <p>Ripening</p>
-    </div>
-
-  </div>
-
-  <!-- ✅ Content Card -->
-  <div class="content-card">
-
-    <div class="card-left-icon">
-      🍃
-    </div>
-
-    <div>
-      <h2>Planting Stage</h2>
-      <p class="desc">
-        Initial establishment phase for new vines or replanting
-      </p>
-
-      <span class="duration">Duration: 0-4 weeks</span>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ✅ Recommended Products Section -->
-<section class="products-section">
-
-  <h2 class="products-title">Recommended Products</h2>
-
-  <!-- ✅ Product Card 1 -->
-  <div class="product-card active-border">
-    <div class="product-left">
-      <h3>
-        Well-rotted FYM
-        <span class="tag fertilizer">fertilizer</span>
-      </h3>
-
-      <p>✅ Dosage: 20-25 kg per vine</p>
-      <p>💡 Mix with soil in planting pit</p>
-    </div>
-
-    <div class="product-right">
-      <p>✅ Once before planting</p>
-      <span class="arrow">›</span>
+      <span class="tab-icon">{{ stage.icon }}</span>
+      <div>
+        <h4 class="tab-title">{{ stage.name }}</h4>
+        <span class="tab-mr">{{ stage.marathiName }}</span>
+      </div>
     </div>
   </div>
 
-  <!-- ✅ Product Card 2 -->
-  <div class="product-card">
-    <div class="product-left">
-      <h3>
-        Single Super Phosphate
-        <span class="tag fertilizer">fertilizer</span>
-      </h3>
-
-      <p>✅ Dosage: 500g per vine</p>
-      <p>💡 Apply in pit bottom</p>
-    </div>
-
-    <div class="product-right">
-      <p>✅ Once at planting</p>
-      <span class="arrow">›</span>
+  <!-- ACTIVE STAGE BANNER -->
+  <div class="card-modern stage-banner">
+    <div class="stage-banner-header">
+      <span class="stage-icon-hero">{{ activeStage.icon }}</span>
+      <div>
+        <h2>{{ activeStage.name }}</h2>
+        <span class="text-purple">{{ activeStage.marathiName }}</span>
+        <p class="stage-desc">{{ activeStage.description }}</p>
+      </div>
+      <div class="duration-badge">
+        ⏱️ Duration: {{ activeStage.duration }}
+      </div>
     </div>
   </div>
 
-  <!-- ✅ Product Card 3 -->
-  <div class="product-card">
-    <div class="product-left">
-      <h3>
-        Trichoderma
-        <span class="tag spray">spray</span>
-      </h3>
-
-      <p>✅ Dosage: 50g per vine</p>
-      <p>💡 Mix with FYM for root health</p>
+  <!-- RECOMMENDED PRODUCTS WITH CALCULATED DOSAGES -->
+  <div class="products-section">
+    <div class="products-header">
+      <h3>Recommended Products & Calculated Dosages</h3>
+      <span class="calc-note">⚡ Dosages scaled for {{ acres || 1 }} Acre(s)</span>
     </div>
 
-    <div class="product-right">
-      <p>✅ Once at planting</p>
-      <span class="arrow">›</span>
+    <div class="products-list">
+      <div *ngFor="let product of activeStage.products" class="card-modern product-card">
+        <div class="product-header">
+          <div class="product-title-group">
+            <h3>{{ product.name }}</h3>
+            <span 
+              class="tag-badge" 
+              [class.tag-fert]="product.category === 'fertilizer'"
+              [class.tag-spray]="product.category === 'spray'"
+              [class.tag-bio]="product.category === 'bio'"
+            >
+              {{ product.category | uppercase }}
+            </span>
+          </div>
+
+          <!-- DYNAMIC CALCULATED DOSAGE DISPLAY -->
+          <div class="calculated-dosage-box">
+            <span class="calc-label">Total Requirement for {{ acres || 1 }} Acre(s):</span>
+            <h3 class="calc-value">{{ calculateTotalDosage(product) }}</h3>
+          </div>
+        </div>
+
+        <div class="product-details-grid">
+          <div class="detail-item">
+            <span class="item-label">Standard Dose per Acre:</span>
+            <span class="item-val">{{ product.baseDosagePerAcre }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="item-label">Application Timing:</span>
+            <span class="item-val">{{ product.timing }}</span>
+          </div>
+          <div class="detail-item full-width">
+            <span class="item-label">Method & Instructions:</span>
+            <span class="item-val">💡 {{ product.instructions }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WARNING ADVISORY BOX -->
+    <div class="warning-advisory-box">
+      <span class="warn-icon">⚠️</span>
+      <div>
+        <strong>Agronomist Note:</strong> Dosages are general guidelines for standard Indian table grape varieties (Thompson, Sonaka, Manik Chaman). Adjust water-soluble fertigation according to soil EC, pH testing, and vine sap analysis.
+      </div>
     </div>
   </div>
 
-  <!-- ✅ Product Card 4 -->
-  <div class="product-card">
-    <div class="product-left">
-      <h3>
-        Copper Oxychloride
-        <span class="tag spray">spray</span>
-      </h3>
-
-      <p>✅ Dosage: 3g/L water</p>
-      <p>💡 Prevents fungal infections in wounds</p>
-    </div>
-
-    <div class="product-right">
-      <p>✅ Weekly for first month</p>
-      <span class="arrow">›</span>
-    </div>
-  </div>
-
-  <!-- ✅ Important Warning Box -->
-  <div class="warning-box">
-    ⚠️ <b>Important:</b> These are general recommendations. Actual dosages may vary
-    based on soil type, vine age, and local conditions. Always conduct soil
-    testing and consult agricultural experts.
-  </div>
-
-</section>
+</div>

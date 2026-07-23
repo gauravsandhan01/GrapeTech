@@ -1,32 +1,130 @@
-<div class="dashboard">
+<div class="container dashboard-page">
 
-  <h2>📊 Farmer Dashboard</h2>
-  <p>Quick overview of your farming support system.</p>
-
-  <div class="cards">
-
-    <div class="card-box">
-      <h3>🌦 Weather</h3>
-      <p>Check today’s forecast & alerts.</p>
-      <a routerLink="/weather" class="btn btn-primary">View</a>
+  <!-- FARMER PROFILE WELCOME BANNER -->
+  <div class="card-modern glass-card profile-banner">
+    <div class="profile-left">
+      <div class="farmer-avatar">👨‍🌾</div>
+      <div>
+        <span class="welcome-badge">WELCOME BACK</span>
+        <h2>{{ farmerName }}</h2>
+        <p class="profile-sub">📍 {{ farmLocation }} • Vineyard: <strong>{{ vineyardAcres }} Acres</strong> ({{ activeVariety }})</p>
+      </div>
     </div>
 
-    <div class="card-box">
-      <h3>🦠 Diseases</h3>
-      <p>Identify diseases and treatments.</p>
-      <a routerLink="/diseases" class="btn btn-danger">View</a>
+    <div class="profile-right">
+      <a routerLink="/crop-guide" class="btn-gw btn-primary-gw">
+        📅 View Crop Calendar
+      </a>
+    </div>
+  </div>
+
+  <!-- METRICS SUMMARY CARDS -->
+  <div class="dash-metrics-grid">
+    
+    <!-- Weather Widget -->
+    <div class="card-modern metric-widget" routerLink="/weather">
+      <div class="widget-top">
+        <span class="w-icon">🌦️</span>
+        <span class="badge-status badge-success">Safe for Spray</span>
+      </div>
+      <h4>Nashik Weather</h4>
+      <h2 class="w-val">28°C / 65% RH</h2>
+      <p class="w-sub">Wind: 12 km/h • Good spray window</p>
     </div>
 
-    <div class="card-box">
-      <h3>🧪 Fertilizer Planner</h3>
-      <p>Plan fertilizer & spray schedule.</p>
-      <a routerLink="/fertilizer" class="btn btn-warning">View</a>
+    <!-- Today's Market Price -->
+    <div class="card-modern metric-widget" routerLink="/market">
+      <div class="widget-top">
+        <span class="w-icon">📈</span>
+        <span class="badge-status badge-purple">▲ +₹8/kg</span>
+      </div>
+      <h4>Thompson Export Rate</h4>
+      <h2 class="w-val">₹140 - ₹165 / kg</h2>
+      <p class="w-sub">Nashik APMC Export Mandi</p>
     </div>
 
-    <div class="card-box">
-      <h3>💰 Market Prices</h3>
-      <p>Check today’s market grape rates.</p>
-      <a routerLink="/market" class="btn btn-success">View</a>
+    <!-- Disease Risk -->
+    <div class="card-modern metric-widget" routerLink="/diseases">
+      <div class="widget-top">
+        <span class="w-icon">🔬</span>
+        <span class="badge-status badge-medium">Downy Risk</span>
+      </div>
+      <h4>Fungal Outbreak Risk</h4>
+      <h2 class="w-val">Moderate Alert</h2>
+      <p class="w-sub">Preventive Mancozeb spray advised</p>
+    </div>
+
+    <!-- Fertilizer Status -->
+    <div class="card-modern metric-widget" routerLink="/fertilizer">
+      <div class="widget-top">
+        <span class="w-icon">🧪</span>
+        <span class="badge-status badge-success">5 Acres Calc</span>
+      </div>
+      <h4>Stage: Fruit Elongation</h4>
+      <h2 class="w-val">12.5 kg 13-40-13</h2>
+      <p class="w-sub">Next Fertigation Run: Tomorrow</p>
+    </div>
+
+  </div>
+
+  <!-- DASHBOARD MAIN CONTENT: SHORTCUTS & SCHEDULE -->
+  <div class="dash-content-grid">
+
+    <!-- LEFT: UPCOMING TASKS REMINDER -->
+    <div class="card-modern tasks-card">
+      <div class="card-header-bar">
+        <h3>⏰ Upcoming Farm Activities & Spray Schedule</h3>
+        <span class="task-count">{{ upcomingTasks.length }} Tasks Pending</span>
+      </div>
+
+      <div class="tasks-list">
+        <div *ngFor="let t of upcomingTasks" class="task-item">
+          <div class="task-icon-box" [class.t-spray]="t.type === 'spray'" [class.t-prune]="t.type === 'pruning'" [class.t-fert]="t.type === 'fertilizer'">
+            {{ t.type === 'spray' ? '🧪' : t.type === 'pruning' ? '✂️' : '💧' }}
+          </div>
+
+          <div class="task-details">
+            <h4>{{ t.title }}</h4>
+            <span class="task-date">📅 {{ t.date }}</span>
+          </div>
+
+          <span class="task-status-pill">{{ t.status }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: QUICK SERVICES MODULES -->
+    <div class="quick-services-card">
+      <h3>🚀 Quick Farm Services</h3>
+
+      <div class="service-shortcuts-list">
+        <a routerLink="/fertilizer" class="shortcut-item">
+          <span class="sc-icon">🧪</span>
+          <div>
+            <h4>Acreage Fertilizer Calculator</h4>
+            <p>Calculate exact NPK kg for your farm.</p>
+          </div>
+          <span class="sc-arrow">›</span>
+        </a>
+
+        <a routerLink="/diseases" class="shortcut-item">
+          <span class="sc-icon">🔬</span>
+          <div>
+            <h4>Disease & Symptom Diagnostic</h4>
+            <p>Identify Powdery & Downy Mildew.</p>
+          </div>
+          <span class="sc-arrow">›</span>
+        </a>
+
+        <a routerLink="/community" class="shortcut-item">
+          <span class="sc-icon">💬</span>
+          <div>
+            <h4>Ask Agricultural Expert</h4>
+            <p>Post question to 50,000+ farmers.</p>
+          </div>
+          <span class="sc-arrow">›</span>
+        </a>
+      </div>
     </div>
 
   </div>

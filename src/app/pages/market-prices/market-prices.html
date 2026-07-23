@@ -1,33 +1,99 @@
-<h2>Market Prices 📊</h2>
-<div class="table-container card">
-  <table>
-    <thead>
-      <tr>
-        <th>Variety</th>
-        <th>Market</th>
-        <th>Min Price (₹)</th>
-        <th>Max Price (₹)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Thompson Seedless</td>
-        <td>Nashik</td>
-        <td>40</td>
-        <td>85</td>
-      </tr>
-      <tr>
-        <td>Sonaka</td>
-        <td>Pune</td>
-        <td>50</td>
-        <td>90</td>
-      </tr>
-      <tr>
-        <td>Black Seedless</td>
-        <td>Solapur</td>
-        <td>60</td>
-        <td>110</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="container market-page">
+
+  <!-- HEADER -->
+  <div class="page-header text-center">
+    <span class="section-badge">📈 DAILY APMC & EXPORT MANDI RATES</span>
+    <h1 class="section-title">Live Grape Market Rate Dashboard</h1>
+    <p class="section-subtitle">
+      Real-time daily grape prices across Nashik, Sangli, Pune, Solapur, Narayangaon APMC & European Export Hubs.
+    </p>
+  </div>
+
+  <!-- ESTIMATED REVENUE CALCULATOR WIDGET -->
+  <div class="card-modern glass-card revenue-widget">
+    <div class="rev-left">
+      <span class="widget-icon">💰</span>
+      <div>
+        <h3>Harvest Revenue Estimator</h3>
+        <p>Enter your harvest yield in Tons to calculate total gross market returns.</p>
+      </div>
+    </div>
+
+    <div class="rev-right">
+      <div class="input-with-suffix">
+        <input 
+          type="number" 
+          min="0.5" 
+          max="500" 
+          step="0.5" 
+          [(ngModel)]="tonsInput" 
+          class="input-gw acreage-input"
+        />
+        <span class="suffix-tag">Tons (टन)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR FILTERS -->
+  <div class="market-toolbar">
+    <div class="toolbar-search">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery" 
+        placeholder="Filter by variety (Thompson, Sonaka) or APMC market (Nashik, Sangli)..." 
+        class="input-gw search-input"
+      />
+    </div>
+
+    <div class="grade-pills">
+      <button [class.active]="selectedGrade === 'all'" (click)="selectedGrade = 'all'">All Grades</button>
+      <button [class.active]="selectedGrade === 'Export Grade'" (click)="selectedGrade = 'Export Grade'">✈️ Export Grade</button>
+      <button [class.active]="selectedGrade === 'Domestic A-Grade'" (click)="selectedGrade = 'Domestic A-Grade'">🌟 Domestic A-Grade</button>
+    </div>
+  </div>
+
+  <!-- MARKET CARDS GRID -->
+  <div class="market-grid">
+    <div *ngFor="let rate of filteredRates" class="card-modern market-card">
+      <div class="card-top">
+        <div>
+          <span class="grade-badge" [class.badge-export]="rate.grade === 'Export Grade'">{{ rate.grade }}</span>
+          <h3 class="variety-name">{{ rate.variety }}</h3>
+          <span class="mr-name">{{ rate.marathiVariety }}</span>
+        </div>
+        <div class="trend-badge" [class.trend-up]="rate.trend === 'up'" [class.trend-down]="rate.trend === 'down'">
+          <span class="trend-arrow">{{ rate.trend === 'up' ? '▲' : '▼' }}</span>
+          <span>{{ rate.change }}</span>
+        </div>
+      </div>
+
+      <div class="market-location-bar">
+        📍 <strong>{{ rate.market }}</strong>
+        <span class="update-time">{{ rate.lastUpdated }}</span>
+      </div>
+
+      <div class="price-range-box">
+        <div class="price-col">
+          <span class="p-label">Min Rate</span>
+          <h4 class="p-val">₹{{ rate.minPrice }}/kg</h4>
+        </div>
+        <div class="price-col text-center">
+          <span class="p-label">Avg Rate</span>
+          <h3 class="p-val avg-val">₹{{ rate.avgPrice }}/kg</h3>
+        </div>
+        <div class="price-col text-right">
+          <span class="p-label">Max Rate</span>
+          <h4 class="p-val">₹{{ rate.maxPrice }}/kg</h4>
+        </div>
+      </div>
+
+      <!-- Estimated Revenue Output -->
+      <div class="revenue-output-strip">
+        <span>Est. Value for {{ tonsInput || 1 }} Ton(s):</span>
+        <strong class="rev-val">{{ calculateEstimatedRevenue(rate.avgPrice) }}</strong>
+      </div>
+    </div>
+  </div>
+
 </div>

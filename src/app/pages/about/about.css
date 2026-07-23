@@ -1,20 +1,16 @@
 .about-page {
-  height: 90vh;
+  padding: 40px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: #ffffff;
-  padding: 10px;
-  padding-top: 10px;
-  /* margin-top: 10px; */
+  background: transparent;
 }
 
-/* ✅ Badge Style */
 .badge {
-  background: #eaf7ea;
-  color: #2e7d32;
+  background: var(--primary-light);
+  color: var(--primary);
   font-size: 15px;
   font-weight: 600;
   padding: 8px 20px;
@@ -22,227 +18,153 @@
   margin-bottom: 25px;
 }
 
-/* ✅ Main Heading */
 .title {
-  font-size: 60px;
+  font-size: 3rem;
   font-weight: 800;
-  color: #173b2d;
-  line-height: 1.1;
+  color: var(--text-dark);
+  line-height: 1.15;
   margin-bottom: 25px;
-  font-family: "Georgia", serif;
 }
 
-/* ✅ Subtitle */
 .subtitle {
-  font-size: 20px;
-  color: #5a4a6d;
-  width: 65%;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  width: 90%;
   max-width: 750px;
   line-height: 1.7;
 }
 
-
-/* ✅ Mission & Vision Container */
 .mission-vision {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 40px;
-  padding: 60px 90px;
-  background: #fdfdfd;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 40px 20px;
 }
 
-/* ✅ Card Style */
 .info-card {
-  border: 1px solid #dfeee0;
-  border-radius: 20px;
-  padding: 45px;
-  background: white;
-  transition: 0.3s;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 35px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
 }
 
 .info-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
 }
 
-/* ✅ Icon Box */
 .icon-box {
-  width: 70px;
-  height: 70px;
-  border-radius: 16px;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 28px;
-  margin-bottom: 25px;
+  font-size: 26px;
+  margin-bottom: 20px;
   color: white;
 }
 
-/* Purple Icon */
-.icon-box.purple {
-  background: #7b2cbf;
-}
+.icon-box.purple { background: var(--primary); }
+.icon-box.green { background: var(--accent-emerald-dark); }
 
-/* Green Icon */
-.icon-box.green {
-  background: #2e9d46;
-}
-
-/* ✅ Card Headings */
 .info-card h2 {
-  font-size: 34px;
+  font-size: 1.8rem;
   font-weight: 800;
-  color: #173b2d;
-  margin-bottom: 20px;
-  font-family: "Georgia", serif;
+  color: var(--text-dark);
+  margin-bottom: 15px;
 }
 
-/* ✅ Paragraph Text */
 .info-card p {
-  font-size: 17px;
+  font-size: 0.95rem;
   line-height: 1.7;
-  color: #5c4a72;
-  margin-bottom: 25px;
+  color: var(--text-medium);
+  margin-bottom: 20px;
 }
 
-/* ✅ Bullet List */
 .info-card ul {
   padding-left: 20px;
 }
 
 .info-card ul li {
-  font-size: 16px;
-  margin-bottom: 15px;
-  color: #5c4a72;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: var(--text-medium);
 }
 
-/* ✅ Custom Bullet Dot */
-.info-card ul li::marker {
-  color: #2e9d46;
-  font-size: 18px;
-}
-
-
-/* ✅ Values Section */
 .values-section {
-  padding: 80px 90px;
+  padding: 60px 20px;
   text-align: center;
-  background: #ffffff;
 }
 
-/* Small Tag */
 .section-tag {
   font-size: 14px;
   font-weight: 700;
-  color: #2e9d46;
+  color: var(--primary);
   letter-spacing: 2px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
-/* Main Title */
-.section-title {
-  font-size: 55px;
-  font-weight: 800;
-  color: #173b2d;
-  font-family: "Georgia", serif;
-  margin-bottom: 20px;
-}
-
-/* Subtitle */
-.section-subtitle {
-  font-size: 18px;
-  color: #5c4a72;
-  max-width: 700px;
-  margin: 0 auto 60px;
-  line-height: 1.6;
-}
-
-/* ✅ Values Grid */
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
 }
 
-/* ✅ Value Card */
 .value-card {
-  border: 1px solid #dfeee0;
-  border-radius: 20px;
-  padding: 45px 25px;
-  background: #fff;
-  transition: 0.3s;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 30px 20px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
 }
 
-.value-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+.value-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
 }
 
-/* ✅ Icon Circle */
+.value-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .value-icon {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 25px;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
   border-radius: 50%;
-  background: #f1ecfb;
+  background: var(--primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  color: purple;
-}
-
-/* Card Title */
-.value-card h3 {
   font-size: 24px;
-  font-weight: 800;
-  color: #173b2d;
-  margin-bottom: 15px;
-  font-family: "Georgia", serif;
 }
 
-/* Card Text */
-.value-card p {
-  font-size: 16px;
-  color: #5c4a72;
-  line-height: 1.6;
-}
-
-
-/* ✅ Our Story Section */
 .story-section {
-  padding: 90px 120px;
+  padding: 60px 20px;
   text-align: center;
-  background: #ffffff;
 }
 
-/* Tag */
-.story-tag {
-  font-size: 14px;
-  font-weight: 700;
-  color: #2e9d46;
-  letter-spacing: 2px;
-  margin-bottom: 18px;
-}
-
-/* Main Title */
 .story-title {
-  font-size: 55px;
-  font-weight: 800;
-  color: #173b2d;
-  font-family: "Georgia", serif;
-  margin-bottom: 60px;
+  color: var(--text-dark);
+  font-size: 2.2rem;
+  margin-bottom: 24px;
 }
 
-/* Story Paragraph Container */
 .story-content {
-  max-width: 950px;
+  max-width: 800px;
   margin: 0 auto;
   text-align: left;
 }
 
-/* Paragraph Text */
 .story-content p {
-  font-size: 18px;
-  line-height: 1.9;
-  color: #5c4a72;
-  margin-bottom: 35px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-medium);
+  margin-bottom: 24px;
 }

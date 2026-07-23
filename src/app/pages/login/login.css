@@ -1,0 +1,169 @@
+.auth-page {
+  padding-top: 40px;
+  max-width: 1040px;
+}
+
+.auth-card-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-card);
+}
+
+.auth-banner-left {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #065f46 100%);
+  color: #ffffff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-badge.light {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-banner-left h2 {
+  font-size: 2rem;
+  color: #ffffff;
+  margin: 16px 0 12px 0;
+  line-height: 1.2;
+}
+
+.auth-banner-left p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.b-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.b-icon {
+  font-size: 1.8rem;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b-item h4 {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.b-item p {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-bottom: 0;
+}
+
+/* RIGHT FORM PANEL */
+.auth-form-right {
+  padding: 40px;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-tabs {
+  display: flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+  margin-bottom: 28px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.auth-tabs button.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.form-heading {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.form-subtext {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.letter-spacing-lg {
+  letter-spacing: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.role-selector-group {
+  margin-bottom: 20px;
+}
+
+.role-pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.role-pills button {
+  padding: 6px 12px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-dark);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.role-pills button.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 850px) {
+  .auth-card-wrapper {
+    grid-template-columns: 1fr;
+  }
+}

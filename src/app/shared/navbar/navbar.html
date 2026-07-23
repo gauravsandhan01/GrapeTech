@@ -1,30 +1,87 @@
-<header class="main-navbar">
-  <div class="logo-section">
-    <div class="logo-circle">🍇</div>
-    <h2 class="brand-name">Grapes Farming</h2>
-  </div>
+<header class="main-navbar glass-card">
 
+  <!-- BRAND LOGO -->
+  <a routerLink="/" class="logo-section">
+    <div class="logo-circle pulse-glow">
+      🍇
+    </div>
+    <div class="brand-text">
+      <h2 class="brand-name">GrapeWise</h2>
+      <span class="brand-tag">द्राक्ष शेती मित्र</span>
+    </div>
+  </a>
+
+  <!-- NAVIGATION LINKS -->
   <nav class="menu-links" [class.nav-active]="isMenuOpen">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
-    <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
-    <a routerLink="/weather" routerLinkActive="active" (click)="closeMenu()">Weather</a>
-    <a routerLink="/diseases" routerLinkActive="active" (click)="closeMenu()">Diseases</a>
-    <a routerLink="/calendar" routerLinkActive="active" (click)="closeMenu()">Calendar</a>
-    <a routerLink="/market" routerLinkActive="active" (click)="closeMenu()">Market</a>
-    <a routerLink="/fertilizer" routerLinkActive="active" (click)="closeMenu()">Fertilizers</a>
-    <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
-    
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+      {{ labels.home }}
+    </a>
+    <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.about }}
+    </a>
+    <a routerLink="/crop-guide" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.calendar }}
+    </a>
+    <a routerLink="/fertilizer" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.fertilizers }}
+    </a>
+    <a routerLink="/diseases" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.diseases }}
+    </a>
+    <a routerLink="/market" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.market }}
+    </a>
+    <a routerLink="/weather" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.weather }}
+    </a>
+    <a routerLink="/community" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.community }}
+    </a>
+    <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+      {{ labels.contact }}
+    </a>
+
+    <!-- MOBILE ACTIONS -->
+    <div class="mobile-actions-group">
+      <div class="theme-and-lang">
+        <button class="theme-toggle-btn" (click)="toggleTheme()">
+          {{ isDarkMode ? '🌙 Dark Mode' : '☀️ Light Mode' }}
+        </button>
+        <div class="lang-switch-mobile">
+          <button [class.active-lang]="currentLang === 'en'" (click)="changeLanguage('en')">EN</button>
+          <button [class.active-lang]="currentLang === 'mr'" (click)="changeLanguage('mr')">मराठी</button>
+        </div>
+      </div>
+      <button class="mobile-auth-btn btn-gw btn-primary-gw" routerLink="/login" (click)="closeMenu()">
+        👤 {{ labels.login }}
+      </button>
+    </div>
   </nav>
 
-  <div class="dashboard-btn desktop-only">
-    <button routerLink="/dashboard">
-      <span class="icon">👤</span> Dashboard
+  <!-- RIGHT SECTION (DESKTOP) -->
+  <div class="right-section">
+    <!-- Dark Mode Toggle Button -->
+    <button class="theme-toggle-btn" (click)="toggleTheme()" [title]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      {{ isDarkMode ? '🌙' : '☀️' }}
     </button>
+
+    <!-- Language Selector Pill -->
+    <div class="lang-pill">
+      <button [class.active]="currentLang === 'en'" (click)="changeLanguage('en')">EN</button>
+      <button [class.active]="currentLang === 'mr'" (click)="changeLanguage('mr')">मराठी</button>
+    </div>
+
+    <!-- Dashboard Button -->
+    <a routerLink="/dashboard" class="btn-gw btn-primary-gw nav-cta">
+      <span>👤</span> {{ labels.dashboard }}
+    </a>
   </div>
 
+  <!-- HAMBURGER MENU ICON -->
   <div class="hamburger" [class.toggle]="isMenuOpen" (click)="toggleMenu()">
     <span></span>
     <span></span>
     <span></span>
   </div>
+
 </header>
